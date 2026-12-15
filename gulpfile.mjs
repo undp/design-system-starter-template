@@ -16,7 +16,6 @@ import gulpSass from 'gulp-sass';
 import autoprefixer from 'autoprefixer';
 import postcss from '@sequencemedia/gulp-postcss';
 import cssnano from 'cssnano';
-import defaultPreset from 'cssnano-preset-default';
 import sourcemaps from 'gulp-sourcemaps';
 import iif from 'gulp-if';
 import TerserPlugin from 'terser-webpack-plugin';
@@ -87,7 +86,6 @@ function resetPages(done) {
 
 // Compile Sass into CSS
 // In production, the CSS is compressed
-const preset = defaultPreset();
 
 function sassBuild() {
 
@@ -101,7 +99,7 @@ function sassBuild() {
       quietDeps: true  // Suppress warnings from node_modules
     }).on('error', sass.logError))
     .pipe(postcss([autoprefixer]))
-    .pipe(iif(PRODUCTION, postcss([cssnano({ preset })])))
+    .pipe(iif(PRODUCTION, postcss([cssnano()])))
     .pipe(iif(!PRODUCTION, sourcemaps.write()))
     .pipe(gulp.dest(PATH_DIST + '/assets/css'))
     .pipe(browser.reload({ stream: true }));
